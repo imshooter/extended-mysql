@@ -9,7 +9,7 @@
 /**
  * The database of the gamemode. It connects when the gamemode starts, with the settings of
  * `scriptfiles/mysql.ini`, and closes when it ends. The file needs `error_callback = true`, so an
- * inline also hears back when its query failed. A module makes its tables in a hook of
+ * `await` also goes on when its query failed. A module makes its tables in a hook of
  * `OnDatabaseConnected`, and saves what it holds in a hook of `OnDatabaseClose`.
  */
 

@@ -102,7 +102,7 @@ database = game
 Two examples of accounts register and log players in with Argon2id hashes, load them with prepared statements, record each log in with a transaction and save everyone in one batch:
 
 * [`examples/natives`](examples/natives) uses the snake_case names and plain callbacks, with nothing but open.mp.
-* [`examples/inline`](examples/inline) uses the open.mp names and the inlines of [SSI](https://github.com/imshooter/SSI), with `error_callback` on.
+* [`examples/async`](examples/async) uses the open.mp names and the `await` of [SSI](https://github.com/imshooter/SSI) 0.7.0 or later, with `error_callback` on.
 
 ## Prepared statements and transactions
 

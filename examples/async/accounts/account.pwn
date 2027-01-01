@@ -3,7 +3,7 @@
 #endif
 #define _ACCOUNTS_ACCOUNT
 
-#include <SSI_Extra\inline-mysql>
+#include <SSI_Extra\async-mysql>
 #include <SSI\iterator>
 #include <SSI\hooks>
 
@@ -165,45 +165,52 @@ static stock RecordLogInInternal(playerid) {
  */
 
 stock bool:LogPlayerIn(playerid, DBID:accountid) {
-    inline OnLoaded(error) {
-        if (error != 0) {
-            Kick(playerid);
-
-            @return;
-        }
-
-        if (Cache_CountRows() == 0) {
-            Kick(playerid);
-
-            @return;
-        }
-
-        new
-            money,
-            score
-        ;
-
-        Cache_GetRow(0, "ii", money, score);
-
-        gPlayerAccount[playerid][E_PLAYER_ACCOUNT_LOGGED_IN] = true;
-        ResetPlayerMoney(playerid);
-        GivePlayerMoney(playerid, money);
-        SetPlayerScore(playerid, score);
-        RecordLogInInternal(playerid);
-
-        call OnPlayerLoggedIn(playerid, accountid);
-
-        SetSpawnInfo(playerid, NO_TEAM, 0, 1958.3783, 1343.1572, 15.3746, 269.1425);
-        TogglePlayerSpectating(playerid, false);
-    }
-
     if (call OnPlayerLogin(playerid, accountid)) {
         return false;
     }
 
     gPlayerAccount[playerid][E_PLAYER_ACCOUNT_ID] = accountid;
+    AsyncTask_Yield(true);
 
-    return MySQL_ExecuteStatementInline(gAccountLoadStatement, EBC(playerid, using inline OnLoaded), accountid);
+    new const
+        error = await<playerid> MySQL_ExecuteStatementAsync(gAccountLoadStatement, accountid)
+    ;
+
+    if (error == -1) {
+        return false;
+    }
+
+    if (error != 0) {
+        Kick(playerid);
+
+        return true;
+    }
+
+    if (Cache_CountRows() == 0) {
+        Kick(playerid);
+
+        return true;
+    }
+
+    new
+        money,
+        score
+    ;
+
+    Cache_GetRow(0, "ii", money, score);
+
+    gPlayerAccount[playerid][E_PLAYER_ACCOUNT_LOGGED_IN] = true;
+    ResetPlayerMoney(playerid);
+    GivePlayerMoney(playerid, money);
+    SetPlayerScore(playerid, score);
+    RecordLogInInternal(playerid);
+
+    call OnPlayerLoggedIn(playerid, accountid);
+
+    SetSpawnInfo(playerid, NO_TEAM, 0, 1958.3783, 1343.1572, 15.3746, 269.1425);
+    TogglePlayerSpectating(playerid, false);
+
+    return true;
 }
 
 stock bool:IsPlayerLoggedIn(playerid) {

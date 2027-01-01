@@ -3,7 +3,7 @@
 #include <open.mp>
 
 /**
- * Accounts kept in MySQL, with the open.mp names of the plugin and the inlines of SSI. A player
+ * Accounts kept in MySQL, with the open.mp names of the plugin and the `await` of SSI. A player
  * registers or logs in with a dialog, plays with the money and score of the account, and has them
  * saved when they leave and every minute.
  */
