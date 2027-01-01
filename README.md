@@ -1,9 +1,12 @@
 # MySQL
 
-[![release](https://img.shields.io/github/v/release/imshooter/mysql-extended)](https://github.com/imshooter/mysql-extended/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/imshooter/mysql-extended/main.yml?branch=main&label=Build&logo=github)](https://github.com/imshooter/mysql-extended/actions/workflows/main.yml)
+[![release](https://img.shields.io/github/v/release/imshooter/omp-mysql)](https://github.com/imshooter/omp-mysql/releases/latest) [![Build](https://img.shields.io/github/actions/workflow/status/imshooter/omp-mysql/main.yml?branch=main&label=Build&logo=github)](https://github.com/imshooter/omp-mysql/actions/workflows/main.yml)
 
 > [!NOTE]
 > MySQL is experimental and already runs in production. Its natives may still change from one version to the next. It was made with Claude Opus 5.5 and 5.6, models by [Anthropic](https://www.anthropic.com).
+
+> [!IMPORTANT]
+> Despite its name, omp-mysql works on both **open.mp** and **SA-MP**. It loads as a component on open.mp and as a plugin on SA-MP 0.3.7, and a release has zips for each, `omp` and `samp`.
 
 A MySQL and MariaDB plugin for open.mp and SA-MP. Its natives keep the names SA-MP scripts have long used for MySQL, as `mysql_tquery` and `cache_get_value_name_int`, so a script that uses them needs no change, and they come again with open.mp names, as `MySQL_ThreadedQuery`. It adds prepared statements sent in bulk, transactions, JSON cells, passwords hashed with Argon2id or bcrypt, and less work on the game thread.
 
@@ -34,7 +37,7 @@ A MySQL and MariaDB plugin for open.mp and SA-MP. Its natives keep the names SA-
 >
 > Replace the file with the one of the other zip. Nothing else has to change.
 
-1. Download the latest release from [Releases](https://github.com/imshooter/mysql-extended/releases), the zip for your server and system: `omp-windows-x86` or `omp-linux-x86` for open.mp, `omp-windows-x64` or `omp-linux-x64` for its 64 bit server, `samp-windows-x86` or `samp-linux-x86` for SA-MP. The 32 bit binary is the same for open.mp and SA-MP.
+1. Download the latest release from [Releases](https://github.com/imshooter/omp-mysql/releases), the zip for your server and system: `omp-windows-x86` or `omp-linux-x86` for open.mp, `omp-windows-x64` or `omp-linux-x64` for its 64 bit server, `samp-windows-x86` or `samp-linux-x86` for SA-MP. The 32 bit binary is the same for open.mp and SA-MP.
 2. On open.mp, place `mysql.dll` or `mysql.so` in the `components` folder. On SA-MP, place it in `plugins` and add it to the `plugins` line of `server.cfg`.
 3. Place `mysql.inc` in the include folder of the compiler, `qawno/include` or `pawno/include`, and include it with `#include <mysql>`.
 
@@ -163,7 +166,7 @@ Measured on one computer against MariaDB 10.4 on the same machine, open.mp 1.6.7
 
 ## Documentation
 
-The [wiki](https://github.com/imshooter/mysql-extended/wiki) has a page for every native, the settings and guides to queries, results, JSON cells, prepared statements, passwords and TLS.
+The [wiki](https://github.com/imshooter/omp-mysql/wiki) has a page for every native, the settings and guides to queries, results, JSON cells, prepared statements, passwords and TLS.
 
 ## Tests
 
